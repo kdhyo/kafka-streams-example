@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_outer_classname = "TemperatureProto";
+
+// Temperature data model
+message Temperature {
+  string id = 1;             // Unique identifier for the sensor or message
+  string region = 2;         // 지역 이름
+  double temperature = 3;    // 온도 값
+  string unit = 4;           // 온도 단위 (C for Celsius, F for Fahrenheit)
+  int64 event_time = 5;      // 이벤트 시간 (Unix timestamp in milliseconds)
+}
