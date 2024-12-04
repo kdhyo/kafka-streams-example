@@ -1,0 +1,6 @@
+syntax = "proto3";
+
+message AverageAggregate {
+  double sum = 1;   // 합계
+  int64 count = 2;  // 데이터 개수
+}

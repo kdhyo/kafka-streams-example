@@ -1,5 +1,6 @@
 package com.example.temp.streams
 
+import AverageAggregateOuterClass.AverageAggregate
 import Temperature
 import io.confluent.kafka.serializers.AbstractKafkaSchemaSerDeConfig.SCHEMA_REGISTRY_URL_CONFIG
 import io.confluent.kafka.streams.serdes.protobuf.KafkaProtobufSerde
@@ -34,9 +35,17 @@ class KafkaStreamsConfig {
     }
 
     @Bean
-    fun protobufSerde(): KafkaProtobufSerde<Temperature> {
+    fun temperatureProtobufSerde(): KafkaProtobufSerde<Temperature> {
         val serdeConfig = mapOf(SCHEMA_REGISTRY_URL_CONFIG to "http://localhost:8081")
         return KafkaProtobufSerde<Temperature>().apply {
+            configure(serdeConfig, false)
+        }
+    }
+
+    @Bean
+    fun averageAggregateProtobufSerde(): KafkaProtobufSerde<AverageAggregate> {
+        val serdeConfig = mapOf(SCHEMA_REGISTRY_URL_CONFIG to "http://localhost:8081")
+        return KafkaProtobufSerde<AverageAggregate>().apply {
             configure(serdeConfig, false)
         }
     }

@@ -42,12 +42,17 @@ class CoroutineTemperatureProducer(
         val message = temperature {
             this.id = UUID.randomUUID().toString()
             this.region = "Suwon"
-            this.temperature = Random.nextDouble(71.6, 107.42)
+            this.temperature = generateRandomTemperature()
             this.unit = "F"
             this.eventTime = System.currentTimeMillis()
         }
 
         val producerRecord = ProducerRecord(topic, message.id, message)
         kafkaTemplate.send(producerRecord)
+    }
+
+    fun generateRandomTemperature(): Double {
+        val rawValue = Random.nextDouble(71.6, 107.42)
+        return Math.round(rawValue * 10) / 10.0
     }
 }
