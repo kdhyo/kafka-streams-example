@@ -31,6 +31,10 @@ class CoroutineTemperatureProducer(
     @PostConstruct
     fun start() {
         CoroutineScope(Dispatchers.IO).launch {
+//            for(i in 1..4) {
+//                sendSuwonTemperatureReading(i) // i 값을 전송
+//                delay(i * 1000L) // 대기시간: 1초, 2초, 3초, 4초
+//            }
             while (true) {
                 sendSuwonTemperatureReading()
                 delay(1000L)
@@ -43,7 +47,7 @@ class CoroutineTemperatureProducer(
             this.id = UUID.randomUUID().toString()
             this.region = "Suwon"
             this.temperature = generateRandomTemperature()
-            this.unit = "F"
+            this.unit = "C"
             this.eventTime = System.currentTimeMillis()
         }
 
@@ -52,7 +56,7 @@ class CoroutineTemperatureProducer(
     }
 
     fun generateRandomTemperature(): Double {
-        val rawValue = Random.nextDouble(71.6, 107.42)
+        val rawValue = Random.nextDouble(22.0, 42.0)
         return Math.round(rawValue * 10) / 10.0
     }
 }
